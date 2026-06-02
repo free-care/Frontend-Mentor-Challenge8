@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+.manrope-bold {
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Manrope", sans-serif;
+}
+body{
+  background-color: hsl(210, 46%, 95%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container{
+  width: 900px;
+  max-width: 95%;
+}
+.card{
+  display: flex;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px hsla(0, 0%, 0%, 0.1);
+}
+.card-image{
+  flex: 1;
+}
+.card-image img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-content{
+  flex: 1.4;
+  padding: 35px;
+}
+.card-content h2{
+  font-size: 20px;
+  font-weight: 700;
+  color: hsl(217, 19%, 35%);
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+.card-content p{
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  color: hsl(211, 12%, 54%);
+}
+.content-footer{
+  display: flex;
+  align-items: center;
+}
+.author-profile{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.author-profile img{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.author-profile strong{
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: hsl(217, 19%, 35%);
+}
+.author-profile span{
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: hsl(211, 13%, 65%);
+}
+.share-btn{
+  margin-left: auto;
+  border: none;
+  background-color: hsl(210, 46%, 95%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  anchor-name: --share-pop;
+}
+.share-btn:hover{
+  background-color: hsl(210, 38%, 90%);  
+}
+.share-btn:focus{
+  background-color: hsl(214, 17%, 51%);
+}
+.share-btn:focus img{
+  filter: brightness(0) invert(1);
+}
+.share-pop{
+  position-anchor: --share-pop;
+  position: absolute;
+  position-area: top;
+  margin-bottom: 30px;
+
+  background-color: hsl(217, 19%, 35%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: hsl(212, 23%, 69%);
+  letter-spacing: 3px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: 0.3s;
+}
+.triangle{
+  position-anchor: --share-pop;
+  position-area: top;
+  content: '';
+  position: absolute;
+  border-width: 15px;
+  border-style: solid;
+  border-color: hsl(217, 19%, 35%) transparent transparent transparent;
+  opacity: 0;
+  transition: 0.3s;
+}
+.share-pop.active, .triangle.active{
+  opacity: 1;
+}
+footer{
+  position: absolute;
+  bottom: 0;
+  padding-bottom: 20px;
+}
+.attribution {
+  font-size: 11px;
+  font-weight: 500;
+  color: hsl(217, 19%, 35%);
+}
+.attribution a { 
+  color: hsl(228, 45%, 44%);
+  font-style: italic;
+  text-decoration: none; 
+}
+.attribution a:hover {
+  text-decoration: underline;
+}
+@media  screen and (max-width: 768px) {
+  .container{
+    width: 350px;
+    max-width: 95%;
+  }
+  .card{
+    flex-direction: column;
+  }
+  .card-image img{
+    height: 200px;
+  }
+  .card-content{
+    padding: 25px;
+  }
+  .card{
+    z-index: 100;
+    position: relative;
+  }
+  .share-btn{
+    z-index: 100;
+  }
+  .share-pop{
+    position-anchor: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin-bottom: 0;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding-top: 20px;
+    padding-bottom: 25px;
+    padding-right: 65px;
+    border-radius: 0;
+  }
+  .share-pop img{
+    width: 25px;
+  }
+  .triangle{
+    display: none;
+  }
+  footer{
+    padding-bottom: 5px;
+  }
+}
